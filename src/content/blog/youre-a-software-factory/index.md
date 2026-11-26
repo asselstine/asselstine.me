@@ -12,7 +12,7 @@ The software factory covers the last mile of delivery.  It works when you know e
 
 The highest ROI comes from streamlining the core engineering workflow:
 
-- It should be easy to run an agent in the background in the cluod. This allows an engineer to run any number of work streams in parallel.
+- It should be easy to run an agent in the background in the cloud. This allows an engineer to run any number of work streams in parallel.
 - When a background agent gets stuck, it should be able to flag the issue.
 - Engineers should be able to trust agents to do their work with minimal babysitting.  That requires strong quality checks in the build and deployment process.
 
