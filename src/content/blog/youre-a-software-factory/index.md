@@ -8,7 +8,7 @@ The "software factory" is usually defined as a fully automated pipeline from bac
 
 I've built three software factories now.  It feels magic when you ask for a change and it magically appears in production. However, in my experience most work still needs an engineer. A task might be too large or ill-defined to delegate safely to automation. Getting the implementation right might take several iterations and require input from multiple people. We learned long ago that waterfall doesn't work. We build better software when we iterate and learn as we go.
 
-The "software factory", as it's commonly defined, covers the last mile of delivery.  It works when you know exactly what you want and you have strong guardrails to deliver it safely to production.  Once the design is settled and the task is clear, it makes little difference whether a machine picks it up automatically or an engineer clicks "Deliver". 
+The software factory covers the last mile of delivery.  It works when you know exactly what you want and you have strong guardrails to deliver it safely to production.  Once the design is settled and the task is clear, it makes little difference whether a machine picks it up automatically or an engineer clicks "Deliver". 
 
 The highest ROI comes from streamlining the core engineering workflow:
 
