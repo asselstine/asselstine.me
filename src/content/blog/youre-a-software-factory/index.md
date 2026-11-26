@@ -26,8 +26,8 @@ I've been able to implement a version of this using OpenAI Dots and a custom MCP
 
 My custom MCP server gives an agent access to APIs, but it also allows the agent to bind API access to VMs.  This gives it API access in all environments.
 
-The only thing I'm missing is being able to use any model for the subagent.  Perhaps in the future we'll have an open source Dot (or maybe it already exists!).  I'd love for the entire engineering stack to be modular and open source.
-
 What feels especially magic is that I can simply have a conversation with Dot, and it manages the subagents and the infrastructure.  Occasionally I need to view something to make a decision, or open a separate chat for research, but otherwise it's just like having a conversation.
+
+The only thing I'm missing is being able to use any model for the subagent.  Perhaps in the future we'll have an open source Dot (or maybe it already exists!).  I'd love for the entire engineering stack to be modular and open source.
 
 I highly encourage everyone to continue to experiment with tools. Factories are fun, but they aren't your biggest point of leverage.
