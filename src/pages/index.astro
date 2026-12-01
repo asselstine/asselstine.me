@@ -1,16 +1,8 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import Header from '../components/Header.astro';
 import SocialLinks from '../components/SocialLinks.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
-import { isVisiblePost } from '../utils/posts';
-
-const posts = (await getCollection('blog', isVisiblePost)).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
 ---
 
 <!doctype html>
@@ -19,64 +11,28 @@ const posts = (await getCollection('blog', isVisiblePost)).sort(
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
 	</head>
 	<body>
-		<Header />
 		<main id="main-content" class="max-w-3xl mx-auto w-full px-4">
-			<section id="hero" class="pt-8 pb-6">
-				<div class="flex flex-col sm:flex-row items-start gap-6">
-					<img src="/headshot_smile_bw.jpg" alt="Brendan Asselstine" class="w-40 h-40 rounded-full object-cover shrink-0 mx-auto sm:mx-0" />
-					<div>
-						<h1 class="my-2 text-2xl font-bold sm:my-4 sm:text-3xl">
+			<section id="hero" class="pt-10 pb-10 sm:pt-16 sm:pb-16">
+				<div class="flex flex-col items-center gap-8 sm:flex-row sm:items-start sm:gap-10">
+					<div class="flex shrink-0 flex-col items-center">
+						<img src="/headshot_smile_bw.jpg" alt="Brendan Asselstine" class="size-40 rounded-full object-cover sm:size-44" />
+						<nav aria-label="Social links" class="mt-4 flex items-center justify-center gap-1">
+							<SocialLinks />
+						</nav>
+					</div>
+					<div class="w-full max-w-xl leading-relaxed">
+						<h1 class="mb-4 text-2xl font-bold leading-tight sm:text-3xl">
 							Hi, I'm Brendan Asselstine
 						</h1>
 						<p class="opacity-80">
-							I offer software consulting services, whether you're looking for strategic advice or development.
-							<br/><br/>
-							I was previously the CTO and co-founder of <a href="https://pooltogether.com" class="bio-link" target="_blank" rel="noopener noreferrer">PoolTogether<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
-							<br/><br/>
+							I offer software consulting services, from strategic advice to development.
 						</p>
-						<div class="mt-4 flex items-center gap-1">
-							<SocialLinks />
-						</div>
+						<p class="mt-4 opacity-80">
+							I was previously the CTO and co-founder of <a href="https://pooltogether.com" class="bio-link" target="_blank" rel="noopener noreferrer">PoolTogether<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7" /><path d="M7 7h10v10" /></svg></a>
+						</p>
 					</div>
 				</div>
 			</section>
-
-			<hr class="border-border" aria-hidden="true">
-
-			<section id="recent-posts" class="pt-8 pb-6">
-				<ul>
-					{posts.map((post) => (
-						<li class="mb-5">
-							<a href={`/blog/${post.id}/`} class="post-preview-link">
-								<span class="post-preview-title">{post.data.title}</span>
-								<div class="flex items-center gap-3 mt-1 mb-2">
-									<div class="flex items-center gap-2 opacity-80">
-										<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0">
-											<path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2v-12z" />
-											<path d="M16 3v4" /><path d="M8 3v4" /><path d="M4 11h16" />
-										</svg>
-										<span class="text-sm italic">
-											<FormattedDate date={post.data.pubDate} />
-										</span>
-									</div>
-								</div>
-								{post.data.description && (
-									<p class="opacity-80">{post.data.description}</p>
-								)}
-							</a>
-						</li>
-					))}
-				</ul>
-			</section>
-
-			<div class="my-8 text-center">
-				<a href="/blog/" class="inline-flex items-center gap-1 hover:text-accent">
-					All Posts
-					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-						<path d="M5 12l14 0" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" />
-					</svg>
-				</a>
-			</div>
 		</main>
 		<Footer />
 	</body>
