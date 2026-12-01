@@ -1,7 +1,7 @@
 function getPreferTheme() {
   const currentTheme = localStorage.getItem("theme");
   if (currentTheme) return currentTheme;
-  return "dark";
+  return "light";
 }
 
 let themeValue = getPreferTheme();
